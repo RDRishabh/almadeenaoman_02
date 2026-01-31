@@ -5,6 +5,7 @@ import ProjectShowcase from "@/components/home/ProjectShowcase";
 import TradingSpotlight from "@/components/home/TradingSpotlight";
 import JointVenture from "@/components/home/JointVenture";
 import Contact from "@/components/home/Contact";
+import VisionMission from "@/components/home/VisionMissionSection";
 
 export default function Page() {
   return (
@@ -14,8 +15,7 @@ export default function Page() {
         <Hero />
         <Capabilities />
         <ProcessTimeline />
-        <ProjectShowcase />
-        <TradingSpotlight />
+        <VisionMission />
         <JointVenture />
         <Contact />
       </main>

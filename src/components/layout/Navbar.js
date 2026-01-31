@@ -1,12 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import {
-  Menu,
-  X,
-  ChevronDown,
-  ChevronUp,
-} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Menu, X, ChevronDown, ChevronUp } from "lucide-react";
 import Link from "next/link";
 
 const SERVICES = [
@@ -21,12 +16,24 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const closeTimeout = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const openServices = () => {
+    clearTimeout(closeTimeout.current);
+    setServicesOpen(true);
+  };
+
+  const closeServices = () => {
+    closeTimeout.current = setTimeout(() => {
+      setServicesOpen(false);
+    }, 150); // small delay = better UX
+  };
 
   return (
     <nav
@@ -39,46 +46,35 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
         {/* LOGO */}
         <Link href="/" className="flex items-center gap-3 z-50">
-          {/* Logo Image */}
           <img
             src="/logo.png"
             alt="Al Madeena Logo"
-            className="h-14 w-auto object-contain"
+            className="h-12 md:h-14 w-auto object-contain"
           />
-
-          {/* Text Fallback / Branding */}
-          {/* <div className="flex flex-col leading-none">
-            <span className="text-xl font-playfair font-bold text-[#F6F1E8] tracking-wide">
-              AL MADEENA
-            </span>
-            <span className="text-[0.6rem] font-manrope text-[#C8A96A] tracking-[0.3em] uppercase">
-              Construction & Trading
-            </span>
-          </div> */}
         </Link>
 
         {/* DESKTOP NAV */}
         <div className="hidden md:flex items-center space-x-10">
-          <Link
-            href="/about"
-            className="text-sm font-manrope text-[#F6F1E8]/80 hover:text-[#C8A96A] transition"
-          >
+          <Link href="/about" className="nav-link">
             About
           </Link>
 
           {/* SERVICES DROPDOWN */}
           <div
             className="relative"
-            onMouseEnter={() => setServicesOpen(true)}
-            onMouseLeave={() => setServicesOpen(false)}
+            onMouseEnter={openServices}
+            onMouseLeave={closeServices}
           >
-            <button className="flex items-center gap-1 text-sm font-manrope text-[#F6F1E8]/80 hover:text-[#C8A96A] transition">
-              Services
-              <ChevronDown size={14} />
+            <button className="flex items-center gap-1 nav-link">
+              Services <ChevronDown size={14} />
             </button>
 
             {servicesOpen && (
-              <div className="absolute top-full left-0 mt-4 w-64 bg-[#13161C] border border-white/5 rounded-xl shadow-xl overflow-hidden">
+              <div
+                className="absolute left-0 top-full mt-4 w-72 bg-[#13161C] border border-white/5 rounded-xl shadow-2xl overflow-hidden"
+                onMouseEnter={openServices}
+                onMouseLeave={closeServices}
+              >
                 {SERVICES.map((service) => (
                   <Link
                     key={service.href}
@@ -92,10 +88,7 @@ export default function Navbar() {
             )}
           </div>
 
-          <Link
-            href="/contact"
-            className="text-sm font-manrope text-[#F6F1E8]/80 hover:text-[#C8A96A] transition"
-          >
+          <Link href="/contact" className="nav-link">
             Contact
           </Link>
 
@@ -109,56 +102,67 @@ export default function Navbar() {
           onClick={() => setIsOpen(!isOpen)}
           className="md:hidden text-[#F6F1E8] z-50"
         >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
+          {isOpen ? <X size={26} /> : <Menu size={26} />}
         </button>
       </div>
 
       {/* MOBILE MENU */}
       {isOpen && (
-        <div className="fixed inset-0 bg-[#0B0D10] z-40 flex flex-col justify-center items-center space-y-8 px-6">
-          <Link
-            href="/about"
-            onClick={() => setIsOpen(false)}
-            className="text-3xl font-playfair text-[#F6F1E8] hover:text-[#C8A96A]"
-          >
-            About
-          </Link>
-
-          {/* MOBILE SERVICES ACCORDION */}
-          <div className="w-full max-w-sm text-center">
-            <button
-              onClick={() => setServicesOpen(!servicesOpen)}
-              className="flex items-center justify-center gap-2 text-3xl font-playfair text-[#F6F1E8] hover:text-[#C8A96A]"
+        <div className="fixed inset-0 bg-[#0B0D10] z-40 flex flex-col pt-32 items-center px-6">
+          <div className="space-y-10 text-center">
+            <Link
+              href="/about"
+              onClick={() => setIsOpen(false)}
+              className="mobile-link"
             >
-              Services
-              {servicesOpen ? <ChevronUp /> : <ChevronDown />}
-            </button>
+              About
+            </Link>
 
-            {servicesOpen && (
-              <div className="mt-4 space-y-3">
-                {SERVICES.map((service) => (
-                  <Link
-                    key={service.href}
-                    href={service.href}
-                    onClick={() => setIsOpen(false)}
-                    className="block text-lg font-manrope text-[#7C818A] hover:text-[#C8A96A]"
-                  >
-                    {service.label}
-                  </Link>
-                ))}
-              </div>
-            )}
+            {/* SERVICES ACCORDION */}
+            <div className="space-y-4">
+              <button
+                onClick={() => setServicesOpen(!servicesOpen)}
+                className="flex items-center justify-center gap-2 mobile-link"
+              >
+                Services
+                {servicesOpen ? <ChevronUp /> : <ChevronDown />}
+              </button>
+
+              {servicesOpen && (
+                <div className="space-y-3">
+                  {SERVICES.map((service) => (
+                    <Link
+                      key={service.href}
+                      href={service.href}
+                      onClick={() => setIsOpen(false)}
+                      className="block text-base font-manrope text-[#7C818A] hover:text-[#C8A96A]"
+                    >
+                      {service.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <Link
+              href="/contact"
+              onClick={() => setIsOpen(false)}
+              className="mobile-link"
+            >
+              Contact
+            </Link>
           </div>
-
-          <Link
-            href="/contact"
-            onClick={() => setIsOpen(false)}
-            className="text-3xl font-playfair text-[#F6F1E8] hover:text-[#C8A96A]"
-          >
-            Contact
-          </Link>
         </div>
       )}
     </nav>
   );
 }
+
+/* utility classes (Tailwind suggestion)
+.nav-link {
+  @apply text-sm font-manrope text-[#F6F1E8]/80 hover:text-[#C8A96A] transition;
+}
+.mobile-link {
+  @apply text-3xl font-playfair text-[#F6F1E8] hover:text-[#C8A96A];
+}
+*/

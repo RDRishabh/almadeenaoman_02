@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import BlueprintLine from "@/components/ui/BlueprintLine";
 import Link from "next/link";
+import IMAGES from "@/data/images";
 
 const SERVICES = [
   {
@@ -10,35 +11,35 @@ const SERVICES = [
     title: "Construction Services",
     summary:
       "Civil works, electro-mechanical construction, refurbishment, maintenance, earth works, and specialized building solutions delivered with uncompromising safety and quality.",
-    img: "/services/construction.jpg",
+    img: IMAGES.project1,
   },
   {
     slug: "engineering-support",
     title: "Engineering Support",
     summary:
       "Comprehensive drafting and engineering services across Civil, HVAC, Electrical, Plumbing, Fire Fighting, and Mechanical systems including construction and as-built drawings.",
-    img: "/services/engineering.jpg",
+    img: IMAGES.project2,
   },
   {
     slug: "staffing-solutions",
     title: "Staffing Solutions",
     summary:
       "Strategic workforce solutions aligning skilled manpower with project and business needs to improve efficiency, quality, and long-term performance.",
-    img: "/services/staffing.jpg",
+    img: IMAGES.project3,
   },
   {
     slug: "jv-association",
     title: "JV Association",
     summary:
       "Strategic partnerships with reputed Indian engineering consultancies across infrastructure, oil & gas, power plants, pipelines, and renewable energy sectors.",
-    img: "/services/jv.jpg",
+    img: IMAGES.project4,
   },
   {
     slug: "trading-services",
     title: "Trading Services",
     summary:
       "Advanced access control and physical security solutions including automatic gate barriers, turnstiles, speed gates, swing gates, and automation systems.",
-    img: "/services/trading.jpg",
+    img: IMAGES.heroSpotlight,
   },
 ];
 

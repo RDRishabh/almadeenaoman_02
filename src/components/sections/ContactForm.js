@@ -8,7 +8,7 @@ import {
 
 export default function ContactForm() {
   return (
-    <section className="py-28 bg-[#0B0D10]">
+    <section className="py-12 md:py-28 bg-[#0B0D10]">
       <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-3 gap-16">
         {/* FORM */}
         <div className="lg:col-span-2">

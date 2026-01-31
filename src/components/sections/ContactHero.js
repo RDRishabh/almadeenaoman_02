@@ -18,7 +18,7 @@ export default function ContactHero() {
   return (
     <section
       ref={ref}
-      className="py-24 pt-42 bg-[#0B0D10] border-b border-white/5"
+      className="py-12 md:py-24 pt-42 px-6 bg-[#0B0D10] border-b border-white/5"
     >
       <div className="max-w-7xl mx-auto">
         <h1
