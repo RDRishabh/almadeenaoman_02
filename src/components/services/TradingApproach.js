@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import BlueprintLine from "@/components/ui/BlueprintLine";
+import IMAGES from "@/data/images";
 
 export default function TradingApproach() {
   const ref = useRef(null);
@@ -60,7 +61,7 @@ export default function TradingApproach() {
           >
             <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl group">
               <img
-                src="/services/trading-detail.jpg"
+                src={IMAGES.project2}
                 alt="Access Control Systems"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />

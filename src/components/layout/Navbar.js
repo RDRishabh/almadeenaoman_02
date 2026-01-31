@@ -23,7 +23,85 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+  if (isOpen) {
+    return (
+      <div className="fixed inset-0 z-[999] bg-[#0B0D10]">
+        {/* Header */}
+        <div className="flex items-center justify-between px-6 py-6 border-b border-white/5">
+          <Link href="/" onClick={() => setIsOpen(false)}>
+            <img
+              src="/logo.png"
+              alt="Al Madeena Logo"
+              className="h-12 w-auto"
+            />
+          </Link>
 
+          <button
+            onClick={() => setIsOpen(false)}
+            className="text-[#F6F1E8]"
+          >
+            <X size={28} />
+          </button>
+        </div>
+
+        {/* Menu */}
+        <div className="px-6 pt-16 space-y-10 text-center">
+          <Link
+            href="/about"
+            onClick={() => setIsOpen(false)}
+            className="block text-3xl font-playfair text-[#F6F1E8] hover:text-[#C8A96A]"
+          >
+            About
+          </Link>
+
+          {/* Services Accordion */}
+          <div className="space-y-4">
+            <button
+              onClick={() => setServicesOpen(!servicesOpen)}
+              className="flex items-center justify-center gap-2 w-full text-3xl font-playfair text-[#F6F1E8]"
+            >
+              Services
+              {servicesOpen ? <ChevronUp /> : <ChevronDown />}
+            </button>
+
+            {servicesOpen && (
+              <div className="pt-4 space-y-3">
+                {SERVICES.map((service) => (
+                  <Link
+                    key={service.href}
+                    href={service.href}
+                    onClick={() => setIsOpen(false)}
+                    className="block text-base font-manrope text-[#7C818A] hover:text-[#C8A96A]"
+                  >
+                    {service.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <Link
+            href="/contact"
+            onClick={() => setIsOpen(false)}
+            className="block text-3xl font-playfair text-[#F6F1E8] hover:text-[#C8A96A]"
+          >
+            Contact
+          </Link>
+
+          {/* CTA */}
+          <div className="pt-12">
+            <Link
+              href="/contact"
+              onClick={() => setIsOpen(false)}
+              className="inline-block bg-[#C8A96A] text-[#0B0D10] px-8 py-3 rounded-full font-manrope text-xs font-bold uppercase tracking-widest"
+            >
+              Request a Call
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
   const openServices = () => {
     clearTimeout(closeTimeout.current);
     setServicesOpen(true);
@@ -157,12 +235,3 @@ export default function Navbar() {
     </nav>
   );
 }
-
-/* utility classes (Tailwind suggestion)
-.nav-link {
-  @apply text-sm font-manrope text-[#F6F1E8]/80 hover:text-[#C8A96A] transition;
-}
-.mobile-link {
-  @apply text-3xl font-playfair text-[#F6F1E8] hover:text-[#C8A96A];
-}
-*/

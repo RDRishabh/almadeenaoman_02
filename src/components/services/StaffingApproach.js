@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import BlueprintLine from "@/components/ui/BlueprintLine";
+import IMAGES from "@/data/images";
 
 export default function StaffingApproach() {
   const ref = useRef(null);
@@ -75,7 +76,7 @@ export default function StaffingApproach() {
           >
             <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl group">
               <img
-                src="/services/staffing-detail.jpg"
+                src={IMAGES.project3}
                 alt="Staffing Strategy & Workforce Solutions"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />

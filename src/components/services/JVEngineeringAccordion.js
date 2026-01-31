@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { Plus, Minus } from "lucide-react";
+import IMAGES from "@/data/images";
 
 const DISCIPLINES = [
   {
     title: "Process Engineering",
-    image: "/jv/process.jpg",
+    image: IMAGES.project1,
     items: [
       "Preparation of Design Basis",
       "UNISIM, HYSYS & PIPESIM Simulation",
@@ -28,7 +29,7 @@ const DISCIPLINES = [
   },
   {
     title: "Piping",
-    image: "/jv/piping.jpg",
+    image: IMAGES.project2,
     items: [
       "Prepare Design Basis",
       "Piping Material Specifications",
@@ -54,7 +55,7 @@ const DISCIPLINES = [
   },
   {
     title: "Mechanical",
-    image: "/jv/mechanical.jpg",
+    image: IMAGES.project3,
     items: [
       "Preparation of Data Sheets",
       "Specifications, Drawings, etc.",
@@ -69,7 +70,7 @@ const DISCIPLINES = [
   },
   {
     title: "Instrumentation",
-    image: "/jv/instrumentation.jpg",
+    image: IMAGES.project4,
     items: [
       "Design Preparation",
       "Develop Design Basis",
@@ -86,7 +87,7 @@ const DISCIPLINES = [
   },
   {
     title: "Civil / Structural",
-    image: "/jv/civil.jpg",
+    image: IMAGES.project1,
     items: [
       "Structural analysis and Design using STAAD Pro.",
       "Calculation for Foundation, Pile, and Supports.",
@@ -100,7 +101,7 @@ const DISCIPLINES = [
   },
   {
     title: "Electrical",
-    image: "/jv/electrical.jpg",
+    image: IMAGES.project2,
     items: [
       "Develop Design Basis",
       "Conceptual Design for Electrical System",
@@ -118,7 +119,7 @@ const DISCIPLINES = [
   },
   {
     title: "Pipeline Engineering",
-    image: "/jv/pipeline.jpg",
+    image: IMAGES.project3,
     items: [
       "Route Study, Selection of Route, and Development of Route Maps",
       "Hydraulic Study and Sizing of Pipelines",
